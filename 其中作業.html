@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="木序 MUU，以自然材質與安定設計，為日常留一點餘裕。">
+  <title>木序 MUU｜讓生活慢一點，剛剛好</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #262c27;
+      --muted: #080808;
+      --paper: #fce09f;
+      --white: #fffefa;
+      --olive: #080e01;
+      --line: #111001;
+      --serif: Georgia, "Noto Serif TC", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; width: 100%; }
+    .announcement {
+      padding: 10px 20px;
+      color: #fae2ab;
+      background: #050505;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+    .header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: 0 7.3%;
+      background: var(--paper);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      letter-spacing: .12em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 1px solid var(--olive);
+      border-radius: 50%;
+      color: var(--olive);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      color: #000000;
+      font-size: 13px;
+    }
+    .nav a { transition: color .2s; }
+    .nav a:hover, .text-link:hover { color: var(--olive); }
+    .header-actions { display: flex; align-items: center; gap: 22px; }
+    .icon-button, .menu-button {
+      position: relative;
+      display: inline-grid;
+      width: 34px;
+      height: 38px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+    .icon-button svg, .menu-button svg { width: 21px; height: 21px; }
+    .cart-count {
+      position: absolute;
+      top: 0;
+      right: -5px;
+      display: grid;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      place-items: center;
+      border-radius: 20px;
+      color: #f8d37d;
+      background: var(--olive);
+      font-size: 10px;
+    }
+    .menu-button { display: none; }
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(660px, 72vw);
+      align-items: center;
+      overflow: hidden;
+      color: #fffdfd;
+      background: #f8d37d;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(28, 33, 27, .61) 0%, rgba(28, 33, 27, .28) 46%, rgba(28, 33, 27, .03) 100%);
+      content: "";
+    }
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+    }
+    .hero-content {
+      position: relative;
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      padding: 35px 7.3%;
+    }
+    .eyebrow {
+      margin: 0 0 21px;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 580px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: .07em;
+      line-height: 1.28;
+    }
+    .hero-copy {
+      margin: 23px 0 32px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      letter-spacing: .08em;
+      line-height: 2;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 23px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: .1em;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .button-light { color: var(--ink); background: var(--white); }
+    .button-light:hover { color: rgb(255, 254, 254); background: var(--olive); }
+    .button-dark { color: rgb(248, 247, 247); background: var(--ink); }
+    .button-dark:hover { background: var(--olive); }
+    .button-arrow { font-size: 18px; line-height: 1; }
+    .section { padding: 100px 7.3%; }
+    .section-inner { width: min(1160px, 100%); margin: 0 auto; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--olive);
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: .05em;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #f8d37d;
+      font-size: 12px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+    .category-card {
+      position: relative;
+      min-height: 285px;
+      overflow: hidden;
+      background: #d7d2c7;
+    }
+    .category-card img {
+      height: 100%;
+      min-height: 285px;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .category-card:hover img { transform: scale(1.045); }
+    .category-card::after {
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(24, 29, 23, .62));
+      content: "";
+    }
+    .category-label {
+      position: absolute;
+      z-index: 1;
+      right: 23px;
+      bottom: 23px;
+      left: 23px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      color: white;
+    }
+    .category-label strong {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: .1em;
+    }
+    .category-label span { font-size: 11px; letter-spacing: .1em; }
+    .products-section { background: #eeece5; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+    .filter-button {
+      padding: 9px 15px;
+      border: 1px solid #d5d4cb;
+      border-radius: 30px;
+      color: #686b63;
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all .2s;
+    }
+    .filter-button:hover, .filter-button.active {
+      border-color: var(--olive);
+      color: white;
+      background: var(--olive);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .product-card { min-width: 0; }
+    .product-image-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #050505;
+    }
+    .product-image-wrap img {
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+    .product-card:hover .product-image-wrap img { transform: scale(1.04); }
+    .badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 7px 9px;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+    .add-button {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      min-height: 40px;
+      border: 0;
+      color: var(--ink);
+      background: rgba(255, 254, 250, .94);
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: .08em;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .2s, transform .2s;
+    }
+    .product-card:hover .add-button, .add-button:focus-visible { opacity: 1; transform: translateY(0); }
+    .product-info { padding: 14px 2px 0; }
+    .product-info h3 {
+      margin: 0 0 7px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .03em;
+    }
+    .product-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
+    .price { color: var(--ink); white-space: nowrap; }
+    .story {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      min-height: 490px;
+      background: #fce09f;
+    }
+    .story-image { min-height: 490px; object-fit: cover; }
+    .story-copy {
+      display: flex;
+      align-items: center;
+      padding: 65px clamp(35px, 8vw, 115px);
+    }
+    .story-copy p:not(.section-kicker) {
+      margin: 19px 0 26px;
+      color: #080808;
+      font-size: 13px;
+      line-height: 2.1;
+    }
+    .promise-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      padding-top: 37px;
+      margin-top: 37px;
+      border-top: 1px solid rgba(54, 60, 49, .19);
+    }
+    .promise strong { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 20px; font-weight: 400; }
+    .promise span { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+    .newsletter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 67px 7.3%;
+      color: rgb(255, 255, 255);
+      background: #575757;
+    }
+    .newsletter h2 { font-size: 30px; }
+    .newsletter p { margin: 12px 0 0; color: rgba(255,255,255,.7); font-size: 12px; }
+    .newsletter-signup { width: min(430px, 100%); }
+    .newsletter-form { display: flex; width: 100%; border-bottom: 1px solid rgba(255,255,255,.55); }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 4px;
+      border: 0;
+      outline: 0;
+      color: white;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,.64); }
+    .newsletter-form button {
+      padding: 0 4px 0 18px;
+      border: 0;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+    .form-message { min-height: 17px; margin-top: 7px; color: #080600; font-size: 11px; }
+    .footer {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding: 58px 7.3% 29px;
+      background: var(--white);
+    }
+    .footer-brand p { max-width: 250px; margin: 15px 0 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .footer h3 { margin: 4px 0 17px; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .footer ul { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; color: var(--muted); font-size: 11px; }
+    .footer a:hover { color: var(--olive); }
+    .copyright {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #070707;
+      font-size: 10px;
+    }
+    .toast {
+      position: fixed;
+      z-index: 5;
+      right: 24px;
+      bottom: 24px;
+      padding: 14px 19px;
+      color: rgb(214, 214, 214);
+      background: var(--ink);
+      box-shadow: 0 8px 25px rgba(0,0,0,.14);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) {
+      .header { padding: 0 5%; }
+      .nav { gap: 20px; }
+      .section { padding: 75px 5%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 15px; }
+      .add-button { opacity: 1; transform: none; }
+      .story-copy { padding: 45px 35px; }
+      .promise-row { gap: 17px; }
+      .newsletter { padding: 55px 5%; }
+      .footer { padding-right: 5%; padding-left: 5%; }
+    }
+    @media (max-width: 600px) {
+      .announcement { font-size: 9px; }
+      .header { min-height: 66px; padding: 0 20px; }
+      .brand { font-size: 22px; }
+      .nav {
+        position: absolute;
+        top: 66px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--paper);
+        box-shadow: 0 12px 18px rgba(0,0,0,.08);
+      }
+      .nav.open { display: flex; flex-direction: column; }
+      .nav a { padding: 13px 0; border-top: 1px solid var(--line); }
+      .header-actions { gap: 8px; }
+      .menu-button { display: inline-grid; }
+      .hero { min-height: 590px; align-items: end; }
+      .hero-image { object-position: 58% center; }
+      .hero::before { background: linear-gradient(0deg, rgba(24, 29, 23, .72), rgba(24, 29, 23, .08) 80%); }
+      .hero-content { padding: 50px 25px 55px; }
+      .hero h1 { font-size: 47px; }
+      .hero-copy { font-size: 12px; }
+      .section { padding: 66px 20px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 25px; }
+      .category-grid { grid-template-columns: 1fr; gap: 13px; }
+      .category-card, .category-card img { min-height: 235px; }
+      .product-grid { gap: 23px 11px; }
+      .product-info h3 { font-size: 12px; }
+      .product-meta { flex-direction: column; gap: 5px; }
+      .add-button { right: 7px; bottom: 7px; left: 7px; min-height: 35px; font-size: 10px; }
+      .badge { top: 8px; left: 8px; padding: 6px 7px; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 310px; max-height: 350px; }
+      .story-copy { padding: 47px 25px; }
+      .promise-row { gap: 10px; padding-top: 25px; margin-top: 25px; }
+      .promise strong { font-size: 17px; }
+      .promise span { font-size: 9px; }
+      .newsletter { align-items: stretch; flex-direction: column; gap: 27px; padding: 48px 25px; }
+      .newsletter h2 { font-size: 27px; }
+      .footer { grid-template-columns: 1fr 1fr; gap: 30px 20px; padding: 45px 25px 25px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .copyright { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">全館滿 NT$ 3,000 免運｜即日起享有 7 日安心鑑賞</div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="木序首頁"><span class="brand-mark">木</span><span>木序 <small style="font: 11px 'DM Sans', sans-serif; letter-spacing: .18em;">MUU</small></span></a>
+    <nav class="nav" id="site-nav" aria-label="主要導覽">
+      <a href="#collections">探索系列</a>
+      <a href="#products">人氣選品</a>
+      <a href="#story">關於木序</a>
+      <a href="#newsletter">生活誌</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="購物袋，商品數量" id="cart-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <button class="menu-button" id="menu-button" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="自然光灑落在溫潤木質家具與柔和織品之間">
+      <div class="hero-content">
+        <p class="eyebrow">A softer way to live</p>
+        <h1 id="hero-title">讓生活慢一點，<br>剛剛好。</h1>
+        <p class="hero-copy">選一件好家具，也為日常留一點餘裕。<br>以自然材質，陪你住進喜歡的生活。</p>
+        <a class="button button-light" href="#products">探索本季選品 <span class="button-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div><p class="section-kicker">Find your calm</p><h2>從一個角落，開始喜歡家</h2></div>
+          <a class="text-link" href="#products">探索所有系列 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#products" data-category-link="沙發">
+            <img src="https://cs-a.ecimg.tw/items/DQCE24A900JY4DA/000001_1779687803.jpg" alt="以柔和色調打造的舒適客廳沙發">
+            <span class="category-label"><strong>客廳日常</strong><span>Living room　↗</span></span>
+          </a>
+          <a class="category-card" href="#products" data-category-link="椅凳">
+            <img src="https://img.pchome.com.tw/cs/items/DQCE0LA900J3TUW/l000001_1754472265.jpg?width=640" alt="細節簡潔的木質單椅">
+            <span class="category-label"><strong>自在坐臥</strong><span>Chairs &amp; stools　↗</span></span>
+          </a>
+          <a class="category-card" href="#products" data-category-link="燈具">
+            <img src="https://cdn-general.cybassets.com/media/W1siZiIsIjE5NjczL3Byb2R1Y3RzLzM0ODc2MDM4LzE2MzQ4MDMxMjVfMTIxYjI1MjA0M2E5YTE1YWQzZGUuanBlZyJdLFsicCIsInRodW1iIiwiMjA0OHgyMDQ4Il1d.jpeg?sha=459312b4ca49d6c1" alt="營造溫暖氣氛的居家燈具">
+            <span class="category-label"><strong>光的角落</strong><span>Lighting　↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div><p class="section-kicker">Thoughtful objects</p><h2>日常裡的好設計</h2></div>
+          <a class="text-link" href="#products">查看全部商品 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="filter-row" role="group" aria-label="商品分類">
+          <button class="filter-button active" type="button" data-filter="全部">全部</button>
+          <button class="filter-button" type="button" data-filter="沙發">沙發</button>
+          <button class="filter-button" type="button" data-filter="椅凳">椅凳</button>
+          <button class="filter-button" type="button" data-filter="桌几">桌几</button>
+          <button class="filter-button" type="button" data-filter="燈具">燈具</button>
+        </div>
+        <div class="product-grid">
+          <article class="product-card" data-category="沙發">
+            <div class="product-image-wrap">
+              <img src="https://cs-a.ecimg.tw/items/DQCE24A900JY4DA/000001_1779687803.jpg" alt="米灰色布面雙人沙發">
+              <span class="badge">本月人氣
+            
+              </span><button class="add-button" type="button" data-product="北歐風雙人沙發">加入購物袋　＋</button>
+            </div>
+            <div class="product-info"><h3>北歐風雙人沙發</h3><div class="product-meta"><span></span><span class="price">NT$ 15,000</span></div></div>
+          </article>
+          <article class="product-card" data-category="椅凳">
+            <div class="product-image-wrap">
+              <img src="https://img.pchome.com.tw/cs/items/DQCE0LA900J3TUW/l000001_1754472265.jpg?width=640" alt="原木色實木單椅">
+              <span class="badge">簡約可愛</span><button class="add-button" type="button" data-product="小木椅">加入購物袋　＋</button>
+            </div>
+            <div class="product-info"><h3>山形實木單椅</h3><div class="product-meta"><span></span><span class="price">NT$ 5,000</span></div></div>
+          </article>
+          <article class="product-card" data-category="桌几">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="簡約木質桌几與日常擺設">
+              <span class="badge">小宅推薦</span><button class="add-button" type="button" data-product="留白邊几">加入購物袋　＋</button>
+            </div>
+            <div class="product-info"><h3>留白邊几</h3><div class="product-meta"><span>白橡木・自然油蠟</span><span class="price">NT$ 6,200</span></div></div>
+          </article>
+          <article class="product-card" data-category="燈具">
+            <div class="product-image-wrap">
+              <img src="https://cdn-general.cybassets.com/media/W1siZiIsIjE5NjczL3Byb2R1Y3RzLzM0ODc2MDM4LzE2MzQ4MDMxMjVfMTIxYjI1MjA0M2E5YTE1YWQzZGUuanBlZyJdLFsicCIsInRodW1iIiwiMjA0OHgyMDQ4Il1d.jpeg?sha=459312b4ca49d6c1" alt="帶來溫暖光線的桌上燈">
+              <span class="badge">柔光設計</span><button class="add-button" type="button" data-product="桌燈">加入購物袋　＋</button>
+            </div>
+            <div class="product-info"><h3>暮光桌燈</h3><div class="product-meta"><span></span><span class="price">NT$ 3,800</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <img class="story-image" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="木質家具與綠意相伴的靜謐居家空間">
+      <div class="story-copy">
+        <div>
+          <p class="section-kicker">Made for living</p>
+          <h2>好的家具，<br>是生活的留白。</h2>
+          <p>木序相信，家不必被填滿。從材質、比例到每一道觸感，我們挑選能安心相伴的家具，讓每個物件都恰好留在生活裡。</p>
+          <a class="text-link" href="#newsletter">認識木序 <span aria-hidden="true">→</span></a>
+          <div class="promise-row">
+            <div class="promise"><strong>好材質</strong><span>安心選用天然材料</span></div>
+            <div class="promise"><strong>好設計</strong><span>耐看而不追逐流行</span></div>
+            <div class="promise"><strong>好生活</strong><span>在日常裡慢慢感受</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div><p class="section-kicker" style="color:#faf6ba">Notes for home</p><h2>收一封，關於生活的信。</h2><p>新品、居家靈感與木序日常，偶爾寄給你。</p></div>
+      <div class="newsletter-signup">
+        <form class="newsletter-form" id="newsletter-form">
+          <input id="email-input" type="email" placeholder="輸入你的 Email" aria-label="電子郵件地址" required>
+          <button type="submit">訂閱　→</button>
+        </form>
+        <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="#"><span class="brand-mark">木</span><span>木序 <small style="font: 11px 'DM Sans', sans-serif; letter-spacing: .18em;">MUU</small></span></a>
+      <p>以自然材質與安定設計，<br>為日常留一點餘裕。</p>
+    </div>
+    <div><h3>探索木序</h3><ul><li><a href="#collections">家具系列</a></li><li><a href="#products">本季選品</a></li><li><a href="#story">品牌故事</a></li></ul></div>
+    <div><h3>顧客服務</h3><ul><li><a href="#newsletter">配送與安裝</a></li><li><a href="#newsletter">退換貨說明</a></li><li><a href="#newsletter">常見問題</a></li></ul></div>
+    <div><h3>與我們聯絡</h3><ul><li><a href="mailto:hello@muu-home.example">hello@muu-home.example</a></li><li>台北市大安區木序路 18 號</li><li>週一至週五 10:00–18:00</li></ul></div>
+    <div class="copyright"><span>© 2026 MUU 木序生活。讓日常剛剛好。</span><span>材質自然，生活自在。</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const productCards = document.querySelectorAll(".product-card");
+    const cartCount = document.getElementById("cart-count");
+    const toast = document.getElementById("toast");
+    let cartItems = 0;
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function filterProducts(category) {
+      productCards.forEach((card) => {
+        card.hidden = category !== "全部" && card.dataset.category !== category;
+      });
+      filterButtons.forEach((button) => {
+        const selected = button.dataset.filter === category;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+      button.addEventListener("click", () => filterProducts(button.dataset.filter));
+    });
+
+    document.querySelectorAll("[data-category-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const category = link.dataset.categoryLink;
+        const matchingFilter = [...filterButtons].find((button) => button.dataset.filter === category);
+        if (matchingFilter) filterProducts(category);
+      });
+    });
+
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        cartItems += 1;
+        cartCount.textContent = String(cartItems);
+        document.getElementById("cart-button").setAttribute("aria-label", `購物袋，${cartItems} 件商品`);
+        showToast(`「${button.dataset.product}」已加入購物袋`);
+      });
+    });
+
+    document.getElementById("cart-button").addEventListener("click", () => {
+      showToast(cartItems ? `購物袋目前有 ${cartItems} 件商品` : "購物袋目前是空的");
+    });
+
+    const menuButton = document.getElementById("menu-button");
+    const siteNav = document.getElementById("site-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "開啟導覽選單" : "關閉導覽選單");
+      siteNav.classList.toggle("open", !isOpen);
+    });
+    siteNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        siteNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "開啟導覽選單");
+      });
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const emailInput = document.getElementById("email-input");
+      if (!emailInput.reportValidity()) return;
+      document.getElementById("form-message").textContent = "謝謝訂閱，下一封生活靈感信很快寄到。";
+      emailInput.value = "";
+    });
+  </script>
+</body>
+</html>
